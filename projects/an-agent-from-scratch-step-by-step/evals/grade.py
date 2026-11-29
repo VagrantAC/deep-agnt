@@ -28,3 +28,12 @@ def turn_stats(summary):
             by_turn[turn]["errors"] += 1
 
     return [by_turn[k] for k in sorted(by_turn)]
+
+
+def first_error_turn(summary):
+    turns = turn_stats(summary)
+    for turn in turns:
+        if turn['errors']:
+            return turn['turn']
+    return None
+    pass
