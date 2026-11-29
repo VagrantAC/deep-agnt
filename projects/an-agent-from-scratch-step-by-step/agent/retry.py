@@ -12,3 +12,13 @@ def retry_after(headers):
         return int(headers.get("Retry-After"))
     except (ValueError, TypeError, AttributeError):
         return None
+
+
+def call_with_retry(fn, attempts=4, base=0.5, sleep=time.sleep):
+    for i in range(attempts):
+        try:
+            return fn()
+        except APIError as e:
+            if not is_retryable(e) or i + 1 == attempts:
+                raise
+            sleep(backoff_delay(i, base))
