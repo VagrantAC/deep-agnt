@@ -33,3 +33,12 @@ def wants_tool(response):
     if stop_reason is not None and stop_reason == 'tool_use':
         return True
     return False
+
+
+def assistant_message(response):
+    content = response.get('content')
+    content = [] if content is None else content
+    return {
+        'role': 'assistant',
+        'content': content
+    }
