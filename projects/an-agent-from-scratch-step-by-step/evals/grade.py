@@ -50,3 +50,11 @@ def total_calls(summary):
             except ValueError:
                 pass
     return 0
+
+
+def grade_run(expected, actual, summary):
+    return {
+        'passed': actual is not None and expected is not None and expected.lower().strip() == actual.lower().strip(),
+        'calls': total_calls(summary),
+        'first_bad_turn': first_error_turn(summary)
+    }
