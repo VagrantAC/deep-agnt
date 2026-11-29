@@ -36,3 +36,7 @@ def first_error_turn(summary):
         if turn['errors']:
             return turn['turn']
     return None
+
+
+def total_calls(summary):
+    return len(turn_stats(summary))
