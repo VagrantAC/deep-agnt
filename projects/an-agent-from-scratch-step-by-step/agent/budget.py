@@ -21,3 +21,10 @@ def exceeded(budget, max_calls=None, max_tokens=None):
         return "tokens: {} of {}".format(budget.tokens, max_tokens)
     else:
         return None
+
+
+def check_budget(budget, max_calls=None, max_tokens=None):
+    res = exceeded(budget, max_calls, max_tokens)
+    if res is None:
+        return None
+    raise BudgetExceeded(res)
