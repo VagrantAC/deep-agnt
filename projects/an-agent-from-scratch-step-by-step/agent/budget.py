@@ -12,3 +12,12 @@ class Budget:
         self.tokens += input_tokens
         self.tokens += output_tokens
         self.calls += 1
+
+
+def exceeded(budget, max_calls=None, max_tokens=None):
+    if max_calls is not None and budget.calls > max_calls:
+        return "calls: {} of {}".format(budget.calls, max_calls)
+    elif max_tokens is not None and budget.tokens > max_tokens:
+        return "tokens: {} of {}".format(budget.tokens, max_tokens)
+    else:
+        return None
