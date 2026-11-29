@@ -39,4 +39,14 @@ def first_error_turn(summary):
 
 
 def total_calls(summary):
-    return len(turn_stats(summary))
+    stats = turn_stats(summary)
+    if len(stats) != 0:
+        return len(stats)
+
+    for tok in summary.split():
+        if tok.startswith("calls="):
+            try:
+                return int(tok.split("=", 1)[1])
+            except ValueError:
+                pass
+    return 0
