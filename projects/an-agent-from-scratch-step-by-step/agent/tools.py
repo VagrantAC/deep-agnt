@@ -41,3 +41,13 @@ def tool_result(tool_use_id, content, is_error=False):
     if is_error:
         result['is_error'] = is_error
     return result
+
+
+def run_tool(block, registry):
+    func = registry.get(block['name'])
+    if func is None:
+        return tool_result(block['id'], "unknown tool '{}'".format(block['name']), True)
+    try:
+        return tool_result(block['id'], func(**block['input']))
+    except Exception as e:
+        return tool_result(block['id'], "{}: {}".format(type(e).__name__, e), True)
