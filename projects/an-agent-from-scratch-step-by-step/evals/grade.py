@@ -4,3 +4,27 @@ def parse_trace_line(line):
         return int(num), line[len(num)+3:]
     except:
         return None
+
+
+def turn_stats(summary):
+    by_turn = {}
+    for raw in summary.splitlines():
+        parsed = parse_trace_line(raw)
+        if parsed is None:
+            continue
+        turn, rest = parsed
+        rest = rest.strip()
+        if turn not in by_turn:
+            by_turn[turn] = {"turn": turn, "stop": None, "in": 0, "out": 0, "errors": 0}
+
+        if rest.startswith("stop="):
+            for kv in rest.split():
+                k, v = kv.split("=", 1)
+                if k in ("in", "out"):
+                    by_turn[turn][k] = int(v)
+                else:
+                    by_turn[turn][k] = v
+        elif rest.startswith("> tool_result error"):
+            by_turn[turn]["errors"] += 1
+
+    return [by_turn[k] for k in sorted(by_turn)]
