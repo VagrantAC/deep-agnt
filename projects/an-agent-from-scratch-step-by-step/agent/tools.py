@@ -30,3 +30,14 @@ def tool_spec(name, description, params):
             'required': required,
         }
     }
+
+
+def tool_result(tool_use_id, content, is_error=False):
+    result = {
+        'type': 'tool_result',
+        'tool_use_id': tool_use_id,
+        'content': str(content),
+    }
+    if is_error:
+        result['is_error'] = is_error
+    return result
