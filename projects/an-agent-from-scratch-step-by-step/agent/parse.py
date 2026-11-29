@@ -26,3 +26,10 @@ def tool_uses(response):
         if c['type'] == 'tool_use':
             resp.append(c)
     return resp
+
+
+def wants_tool(response):
+    stop_reason = response.get('stop_reason')
+    if stop_reason is not None and stop_reason == 'tool_use':
+        return True
+    return False
