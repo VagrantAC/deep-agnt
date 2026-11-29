@@ -58,3 +58,14 @@ def grade_run(expected, actual, summary):
         'calls': total_calls(summary),
         'first_bad_turn': first_error_turn(summary)
     }
+
+
+def pass_rate(results):
+    size = len(results)
+    if size == 0:
+        return 0.0
+    success = 0
+    for res in results:
+        if res.get('passed') == True:
+            success += 1
+    return round(success / size, 2)
