@@ -15,3 +15,14 @@ def text_of(response):
     for block in blocks:
         new_blocks.append(block.strip())
     return '\n'.join(new_blocks)
+
+
+def tool_uses(response):
+    content = response.get('content')
+    if content is None:
+        return []
+    resp = []
+    for c in content:
+        if c['type'] == 'tool_use':
+            resp.append(c)
+    return resp
