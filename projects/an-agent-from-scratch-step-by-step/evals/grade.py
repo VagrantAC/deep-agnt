@@ -36,4 +36,3 @@ def first_error_turn(summary):
         if turn['errors']:
             return turn['turn']
     return None
-    pass
