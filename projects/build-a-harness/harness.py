@@ -19,3 +19,13 @@ def tool_specs():
         tool_spec('grep', 'grep search in repo to find files', {'pattern': {'type': 'string'}}, ['pattern']),
         tool_spec('run_tests', 'run tests to verify fix')
     ]
+
+
+def format_tests(result):
+    failures = result.get('failures', [])
+    if len(failures) == 0:
+        return result.get('summary', '')
+    return '\n  '.join([
+        result.get('summary', ''),
+        '\n  '.join(failures)
+    ])
