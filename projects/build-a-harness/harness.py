@@ -91,3 +91,18 @@ def text_of(reply):
     content = reply.get("content") or []
     texts = [c.get("text", "") for c in content if c.get("type") == "text"]
     return "\n".join(texts).strip()
+
+
+def turn_results(workspace, reply):
+    content = reply.get('content')
+    res_content = []
+    for c in content:
+        if c['type'] != 'tool_use':
+            continue
+        res, is_error = call_tool(workspace, c)
+        res_content.append(tool_result(c, res, is_error))
+    return {
+        'role': 'user',
+        'content': res_content,
+    }
+    pass
