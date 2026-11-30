@@ -94,15 +94,14 @@ def text_of(reply):
 
 
 def turn_results(workspace, reply):
-    content = reply.get('content')
-    res_content = []
-    for c in content:
-        if c['type'] != 'tool_use':
+    blocks = reply.get('content')
+    content = []
+    for block in blocks:
+        if block['type'] != 'tool_use':
             continue
-        res, is_error = call_tool(workspace, c)
-        res_content.append(tool_result(c, res, is_error))
+        res, is_error = call_tool(workspace, block)
+        content.append(tool_result(block, res, is_error))
     return {
         'role': 'user',
-        'content': res_content,
+        'content': content,
     }
-    pass
