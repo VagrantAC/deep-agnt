@@ -77,3 +77,7 @@ def tool_result(block, content, is_error=False):
     if is_error:
         result['is_error'] = is_error
     return result
+
+
+def system_prompt():
+    return "You are a careful coding agent. Always read a file before changing it, send the file's complete contents when writing, run the tests to verify, and never change anything under tests/."
