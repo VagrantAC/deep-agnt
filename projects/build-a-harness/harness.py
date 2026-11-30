@@ -23,8 +23,10 @@ def tool_specs():
 
 def format_tests(result):
     failures = result.get('failures', [])
+
     if len(failures) == 0:
         return result.get('summary', '')
+
     return '\n  '.join([
         result.get('summary', ''),
         '\n  '.join(failures)
