@@ -31,3 +31,19 @@ def format_tests(result):
         result.get('summary', ''),
         '\n  '.join(failures)
     ])
+
+
+def run_tool(workspace, name, arguments):
+    if name == "list_files":
+        return "\n".join(workspace.list())
+    elif name == "read_file":
+        return workspace.read(arguments["path"])
+    elif name == "write_file":
+        return workspace.write(arguments["path"], arguments["content"])
+    elif name == "grep":
+        matches = workspace.grep(arguments["pattern"])
+        return "\n".join(matches) if matches else "(no matches)"
+    elif name == "run_tests":
+        return format_tests(workspace.run_tests())
+    else:
+        raise ValueError(f"unknown tool '{name}'; the tools are list_files, read_file, write_file, grep, run_tests")
