@@ -1,0 +1,7 @@
+# Search the problem catalog
+
+A search engine over this site's own problems, built stage by stage and measured at every stage: an inverted index and BM25, a dense index on the real embedding model, fusion, a Jev rerank, and queries written the way people search, scored with recall at k and MRR. 22 functions.
+
+Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/catalog-search): 1 of 22 steps passed, each graded by tests.
+
+- [x] Step 1: Tokens
