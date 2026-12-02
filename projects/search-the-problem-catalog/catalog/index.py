@@ -1,9 +1,7 @@
-DELIMITERS = ",;|@()-."
-_TABLE = str.maketrans(DELIMITERS, " " * len(DELIMITERS))
-
+import re
 
 def tokenize(text: str) -> list[str]:
-    return text.lower().translate(_TABLE).split()
+    return re.findall(r'[a-z0-9]+', text.lower())
 
 
 def doc_text(doc):
