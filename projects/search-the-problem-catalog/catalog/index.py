@@ -1,4 +1,4 @@
-DELIMITERS = ",;|@()-"
+DELIMITERS = ",;|@()-."
 _TABLE = str.maketrans(DELIMITERS, " " * len(DELIMITERS))
 
 
