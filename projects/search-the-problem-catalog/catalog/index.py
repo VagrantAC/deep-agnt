@@ -18,3 +18,17 @@ def postings(docs):
                 index[tok] = {}
             index[tok][doc_id] = index[tok].get(doc_id, 0) + 1
     return index
+
+
+def lengths(docs):
+    index = postings(docs)
+    by_id = {}
+    for token, doc_counts in index.items():
+        for doc_id, count in doc_counts.items():
+            by_id[doc_id] = by_id.get(doc_id, 0) + count
+
+    if not by_id:
+        return {}, 0.0
+
+    average = sum(by_id.values()) / len(by_id)
+    return by_id, average
