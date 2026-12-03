@@ -32,3 +32,13 @@ def lengths(docs):
 
     average = sum(by_id.values()) / len(by_id)
     return by_id, average
+
+
+import math
+
+def idf(index, n):
+    result = {}
+    for token, doc_counts in index.items():
+        df = len(doc_counts)
+        result[token] = math.log(1 + (n - df + 0.5) / (df + 0.5))
+    return result
