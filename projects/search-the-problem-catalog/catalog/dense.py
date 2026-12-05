@@ -7,3 +7,12 @@ def in_batches(items, size):
         res.append(items[l:r])
 
     return res
+
+
+def embed_catalog(embedder, docs):
+    vectors = {}
+    for batch in in_batches(docs, EMBED_BATCH):
+        vecs = embedder.embed([doc_text(doc) for doc in batch])
+        for doc, v in zip(batch, vecs):
+            vectors[str(doc["id"])] = v
+    return vectors
