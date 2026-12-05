@@ -1,0 +1,9 @@
+def in_batches(items, size):
+    res = []
+    batch_len = int(len(items) / size) + (0 if len(items) % size == 0 else 1)
+    for i in range(batch_len):
+        l = i * size
+        r = min((i + 1) * size, len(items))
+        res.append(items[l:r])
+
+    return res
