@@ -13,3 +13,15 @@ def bm25_scores(query, index, weights, by_id, average):
             scores[doc_id] = scores.get(doc_id, 0) + bm25_term(tf, length, average, weight)
     
     return scores
+
+
+def bm25_rank(query, index, weights, by_id, average):
+    scores = bm25_scores(query, index, weights, by_id, average)
+
+    def sort_key(doc_id):
+        s = scores.get(doc_id)
+        if s is None:
+            return (1, 0.0, int(doc_id))
+        return (0, -s, int(doc_id))
+
+    return sorted(by_id, key=sort_key)
