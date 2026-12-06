@@ -27,3 +27,18 @@ def mrr(ranks):
             count += 1 / rank
     
     return count / len(ranks)
+
+
+def evaluate(rank_fn, queries):
+    ranks = []
+    for query, wanted in queries:
+        ranking = rank_fn(query)
+        r = rank_of(ranking, wanted)
+        ranks.append(r)
+    
+    # print(ranks)
+    return {
+        'recall@1': round(recall_at(ranks, 1), 3),
+        'recall@5': round(recall_at(ranks, 5), 3),
+        'mrr': round(mrr(ranks), 3)
+    }
