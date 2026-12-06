@@ -16,3 +16,15 @@ def embed_catalog(embedder, docs):
         for doc, v in zip(batch, vecs):
             vectors[str(doc["id"])] = v
     return vectors
+
+
+
+def dense_rank(vector, vectors):
+    scores = {}
+    for doc_id, v in vectors.items():
+        score = sum(a * b for a, b in zip(vector, v)) / (
+            math.sqrt(sum(a * a for a in vector)) * math.sqrt(sum(b * b for b in v))
+        )
+        scores[doc_id] = score
+    sorted_docs = sorted(scores, key=lambda doc_id: (-scores[doc_id], int(doc_id)))
+    return sorted_docs
