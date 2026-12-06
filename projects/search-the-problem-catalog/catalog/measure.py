@@ -15,3 +15,15 @@ def recall_at(ranks, k):
             count += 1
 
     return count / len(ranks)
+
+
+def mrr(ranks):
+    if len(ranks) == 0:
+        return 0.0
+
+    count = 0
+    for rank in ranks:
+        if rank is not None:
+            count += 1 / rank
+    
+    return count / len(ranks)
