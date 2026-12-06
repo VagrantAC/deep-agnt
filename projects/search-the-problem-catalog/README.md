@@ -2,7 +2,7 @@
 
 A search engine over this site's own problems, built stage by stage and measured at every stage: an inverted index and BM25, a dense index on the real embedding model, fusion, a Jev rerank, and queries written the way people search, scored with recall at k and MRR. 22 functions.
 
-Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/catalog-search): 17 of 22 steps passed, each graded by tests.
+Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/catalog-search): 18 of 22 steps passed, each graded by tests.
 
 - [x] Step 1: Tokens
 - [x] Step 2: What gets indexed
@@ -21,3 +21,4 @@ Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/catalog-search)
 - [x] Step 16: Recall at k
 - [x] Step 17: Mean reciprocal rank
 - [x] Step 18: Score one stage
+- [x] Step 22: Say what happened
