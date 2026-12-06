@@ -34,6 +34,5 @@ def embed_queries(embedder, queries):
     vectors = []
     for docs in in_batches(queries, EMBED_BATCH):
         vecs = embedder.embed(docs)
-        for vec in vecs:
-            vectors.append(vec)
+        vectors.extend(vecs)
     return vectors
