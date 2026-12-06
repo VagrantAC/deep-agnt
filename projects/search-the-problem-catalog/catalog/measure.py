@@ -3,3 +3,15 @@ def rank_of(ranking, wanted):
         if ranking[i] in wanted:
             return i+1
     return None
+
+
+def recall_at(ranks, k):
+    if len(ranks) == 0:
+        return 0.0
+
+    count = 0
+    for rank in ranks:
+        if rank is not None and rank <= k:
+            count += 1
+
+    return count / len(ranks)
