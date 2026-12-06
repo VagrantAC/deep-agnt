@@ -28,3 +28,12 @@ def dense_rank(vector, vectors):
         scores[doc_id] = score
     sorted_docs = sorted(scores, key=lambda doc_id: (-scores[doc_id], int(doc_id)))
     return sorted_docs
+
+
+def embed_queries(embedder, queries):
+    vectors = []
+    for docs in in_batches(queries, EMBED_BATCH):
+        vecs = embedder.embed(docs)
+        for vec in vecs:
+            vectors.append(vec)
+    return vectors
