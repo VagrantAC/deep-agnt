@@ -1,3 +1,20 @@
+def build_engine(embedder, docs):
+    by_id = {doc["id"]: doc for doc in docs}
+    index = postings(docs)
+    length_by_id, average = lengths(docs)
+    weights = idf(index, len(docs))
+    vectors = embed_catalog(embedder, docs)
+    return {
+        "docs": docs,
+        "by_id": by_id,
+        "index": index,
+        "weights": weights,
+        "lengths": length_by_id,
+        "average": average,
+        "vectors": vectors,
+    }
+
+
 def explain(results):
     s = ""
     for result in results:
