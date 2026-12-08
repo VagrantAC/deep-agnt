@@ -16,3 +16,7 @@ def usage_of(reply):
     itokens = usage.get('input_tokens', 0)
     otokens = usage.get('output_tokens', 0)
     return itokens, otokens
+
+
+def ask(model, messages, system=None, max_tokens=300):
+    return model.chat(messages, system=system, max_tokens=max_tokens)
