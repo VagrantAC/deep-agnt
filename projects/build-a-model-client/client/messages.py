@@ -10,3 +10,7 @@ def assistant_message(text):
         "role": 'assistant',
         'content': text,
     }
+
+
+def add_turn(history, question, answer):
+    return history + [user_message(question), assistant_message(answer)]

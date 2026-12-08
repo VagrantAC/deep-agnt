@@ -2,7 +2,8 @@
 
 The wrapper every team writes around a model API, as 27 small functions: hold a conversation, finish a cut-off reply, get JSON that validates, read a stream, retry a busy API and count what it cost.
 
-Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/model-client): 2 of 27 steps passed, each graded by tests.
+Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/model-client): 3 of 27 steps passed, each graded by tests.
 
 - [x] Step 1: A user message
 - [x] Step 2: An assistant message
+- [x] Step 3: Add a turn to the history
