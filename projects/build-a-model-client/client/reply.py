@@ -5,3 +5,7 @@ def text_of(reply):
         if c['type'] == 'text':
             s += c['text']
     return s
+
+
+def is_cut_off(reply):
+    return reply.get('stop_reason') == 'max_tokens'
