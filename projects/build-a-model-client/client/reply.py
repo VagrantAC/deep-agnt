@@ -20,3 +20,22 @@ def usage_of(reply):
 
 def ask(model, messages, system=None, max_tokens=300):
     return model.chat(messages, system=system, max_tokens=max_tokens)
+
+
+CONTINUE = "Continue exactly where you stopped. Repeat nothing."
+
+
+def ask_whole(call, messages, max_continues=2):
+    reply = call(messages)
+    chunk = text_of(reply)
+    full_text = chunk
+
+    for _ in range(max_continues):
+        if not is_cut_off(reply):
+            break
+        messages = messages + [assistant_message(chunk), user_message(CONTINUE)]
+        reply = call(messages)
+        chunk = text_of(reply)
+        full_text += chunk
+
+    return full_text, not is_cut_off(reply)
