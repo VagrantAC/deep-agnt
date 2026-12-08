@@ -9,3 +9,10 @@ def text_of(reply):
 
 def is_cut_off(reply):
     return reply.get('stop_reason') == 'max_tokens'
+
+
+def usage_of(reply):
+    usage = reply.get('usage', {})
+    itokens = usage.get('input_tokens', 0)
+    otokens = usage.get('output_tokens', 0)
+    return itokens, otokens
