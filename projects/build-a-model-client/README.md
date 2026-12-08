@@ -1,0 +1,7 @@
+# Build a model client
+
+The wrapper every team writes around a model API, as 27 small functions: hold a conversation, finish a cut-off reply, get JSON that validates, read a stream, retry a busy API and count what it cost.
+
+Built step by step on [Deep-Agnt](https://deep-agnt.com/projects/model-client): 1 of 27 steps passed, each graded by tests.
+
+- [x] Step 1: A user message
